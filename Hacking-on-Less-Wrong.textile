@@ -36,12 +36,23 @@ sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgre
 
 Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
 
-h4. Ubuntu 8.10
+h4. Ubuntu 8.10 and 9.04
 
 Install the following needed packages.
 
+Ubuntu 8.10:
+
 <pre>
 sudo apt-get install libyaml-0-1 libyaml-dev curl gettext libevent1 libfreetype6-dev libjpeg62-dev libkadm55 libpng12-dev comerr-dev libkrb5-dev libpq-dev memcached python-setuptools python-dev libxml2 libxml2-dev libxslt1.1 libxslt1-dev python-imaging git-core git-gui gitk subversion
+</pre>
+
+Ubuntu 9.04:
+
+<pre>
+sudo apt-get install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev
+sudo apt-get install curl gettext memcached
+sudo apt-get install python2.5-dev python-setuptools python-imaging
+sudo apt-get install git-core git-gui gitk subversion
 </pre>
 
 When memcached is installed it is not started by default. Start it manually now with the following command. Note that memcached is started during a normal boot so you only have to do this after it is first installed. If memcached is not running then you will not be able to create accounts in Less Wrong because the captcha will not work.
@@ -50,7 +61,7 @@ When memcached is installed it is not started by default. Start it manually now 
 sudo /etc/init.d/memcached restart
 </pre>
 
-Less Wrong, like Reddit, depends on PostgreSQL 8.2, which is an old version. 
+Less Wrong, like Reddit, depends on PostgreSQL 8.2, which is an old version.
 
 The "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish guide indicates that you should add snapshot.debian.net to sources.list. This does not work as snapshot.debian.net appears to have broken links.
 
@@ -79,6 +90,9 @@ Then you can install with:
 <pre>
 dpkg -i postgresql-8.2_8.2.7-1_i386.deb postgresql-client-8.2_8.2.7-1_i386.deb postgresql-client-common_87_all.deb postgresql-common_87_all.deb
 </pre>
+
+
+
 
 h2. Post Setup
 
@@ -117,6 +131,8 @@ Create the user using a password of "password". Note that the password that you 
 createuser --pwprompt --no-superuser --no-createdb --no-createrole reddit
 </pre>
 
+Cease being the postgres user by exiting the shell.
+
 h3. Setup the hosts
 
 Add a domain such as lesswrong.local as an alias for localhost in your hosts file. Do this by editing @/etc/hosts@ and either adding "lesswrong.local" to the existing "127.0.0.1" line or simply just add the following line in addition to any existing lines.
@@ -134,21 +150,32 @@ cd lesswrong/r2/
 cp example.ini development.ini
 </pre>
 
-Edit the @development.ini@ and add the username you plan to use to the @admins =@ variable. E.g. admins = chester
+Edit the @development.ini@ file and add the username you plan to use to the @admins =@ variable. E.g. admins = chester
 
 h3. Setup the development environment
 
-Production uses psycopg2 2.0.8, but easy_install can't find this version so we need to use 2.0.9. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and change the version from 2.0.8 to 2.0.9.
+Production uses psycopg2 2.0.8, but easy_install can't find old versions so we need to use whatever the current version is. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and remove the version so that it looks like:
 
 <pre>
-psycopg2==2.0.9
+"psycopg2",
 </pre>
 
-Run the setup with the following which will download and install python dependencies.
+Run the python setup which will download and install the python dependencies.
+
+Mac OS X and Ubuntu 8.10:
 
 <pre>
 cd lesswrong/r2
 sudo python setup.py develop
+</pre>
+
+Ubuntu 9.04:
+
+We must ensure that we use python 2.5 since this version of Ubuntu ships with python 2.6 as the default.
+
+<pre>
+cd lesswrong/r2
+sudo python2.5 setup.py develop
 </pre>
 
 h3. Start the Less Wrong server
@@ -175,6 +202,14 @@ Add <code>export PATH=$PATH:/opt/local/lib/postgresql82/bin</code> to your bash 
 h4. Can't register user in Less Wrong
 
 If user registration fails and you keep being presented with new captchas then ensure that memcached is running. You will not be able to register a user if memcached is not running.
+
+h4. Can't start the Less Wrong server
+
+If starting the Less Wrong server fails with a python exception and you are using Ubuntu 9.04 then check that python 2.5 is being used.  Ubuntu 9.04 ships with python 2.6 as the default python.
+
+The step to install the python dependancies (sudo python2.5 setup.py develop) should have used python 2.5 which will install a version of paster that uses python2.5.
+
+You can check which python version is used by looking at the first line of paster with @less `which paster`@.  For Ubuntu 9.04 it should invoke python2.5.
 
 h2. Automated Tests
 
