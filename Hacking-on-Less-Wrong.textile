@@ -29,7 +29,7 @@ Note these instructions assume Mac OS X. For Linux substitute @port@ with your d
 
 <pre>
 sudo port selfupdate
-sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx
+sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2
 </pre>
 
 Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
