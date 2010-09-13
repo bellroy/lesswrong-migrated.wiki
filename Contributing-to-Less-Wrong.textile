@@ -17,5 +17,5 @@ For more details on how to write tests have a read of the "testing chaper in the
 
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
 [guides]http://github.com/guides/home
-[hacking]http://wiki.github.com/tricycle/lesswrong/hacking-on-lesswrong
+[hacking]http://wiki.github.com/tricycle/lesswrong/hacking-on-less-wrong
 [pylons-testing]http://pylonsbook.com/alpha1/testing
