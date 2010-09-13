@@ -85,6 +85,53 @@ git checkout -b postgres-8.3 --track origin/postgres-8.3
 sudo aptitude install postgresql-8.3 
 </pre>
 
+
+<b>Ubuntu 10.04 Anecdote</b>
+
+Despite the discussion about postgres 8.2 on this page, I was able to run lesswrong successfully with postgres 8.4.4 from aptitude and the trunk lesswrong. I've added articles, comments etc then restarted and they are still there. This was my installation process on a machine that included most of the dependencies in advance. 
+
+As expected python 2.6 did not work, so install python 2.5 from http://www.python.org/download/releases/2.5/ If python 2.5 is meant to exist alongside 2.6, use make altinstall rather than make install. 
+
+While lesswrong appears to work with the latest memcache, I installed the reddit patched 1.2.5 from http://code.reddit.com/wiki/MemcachedChanges . This dependent on libevent-dev (in addition to libevent). It may be useful to install this version in a different directory if memcached is used by other apps. After install, I ran with : 
+
+<pre>
+/usr/local/bin/memcached -d -u root -m 256
+</pre>
+
+Next I followed this install document and created a special database location for the lesswrong codebase and ran the install scripts. 
+
+Finally, I made the "psycopg2"  and WebHelpers changes and ran setup. This gave the following error : 
+
+NameError: global name 'log' is not defined
+
+This was solved by installing the newer version of setuptools : 
+
+<pre>
+svn co http://svn.python.org/projects/sandbox/branches/setuptools-0.6 setuptools
+sudo python2.5 setup.py install
+</pre>
+
+Unfortunately, the psyopg2 install continues to fail. Some server request was 404ing so it is possible this setup will not fail for others. To get around this, searched google for psycopg2-2.0.5.1.tar.gz (arbitrary version) , downloaded it and ran 
+
+<pre>
+sudo easy_install-2.5 -i ~/Downloads/ psycopg2
+</pre>
+
+At this point I ran setup.py, ran paster created user, logged in, made admin, submitted story and everything appears to run properly. 
+starting lesswrong from fresh boot
+
+<pre>    
+/usr/local/bin/memcached -d -u root -m 256
+sudo /etc/init.d/postgresql-8.4 stop
+sudo -u postgres /usr/lib/postgresql/8.4/bin/postgres -D /usr/local/psql/data/ &
+cd ~/lib/lesswrong/r2
+paster serve --reload development.ini port=8080
+</pre>
+
+navigate to http://lesswrong.local:8080/ to test 
+I have not been able to get it to work on localhost:8080 or with a different port. 
+
+
 h2. Post Setup
 
 h3. Prepare the database
