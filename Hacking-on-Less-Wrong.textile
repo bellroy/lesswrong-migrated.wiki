@@ -29,6 +29,11 @@ h4. Mac OS X
 
 Install the following needed packages using MacPorts.
 
+If using Snow Leopard, you'll need to install zlib first:
+<pre>
+sudo port install zlib +universal
+</pre>
+
 <pre>
 sudo port selfupdate
 sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2 libxslt libyaml py25-yaml
