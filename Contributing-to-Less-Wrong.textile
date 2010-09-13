@@ -1,3 +1,12 @@
+h2. Quick Start
+
+* Fork the lesswrong repo
+* Make, commit and push your your changes following the existing coding style, design patterns and code organisation.
+* Test all your changes in at least IE7, IE8, Chrome, Safari and Firefox
+* Submit a pull request via GitHub
+
+h2. Introduction
+
 To contribute to Less Wrong you will need to first get an instance of the code up and running so that you can make and test your changes. Follow the instructions on the "Hacking on Less Wrong":hacking page to do that, *with one exception*: Instead of just cloning our git repository you should fork it. Follow the instructions that GitHub have on "forking a project and contributing your changes back":forking to contribute changes. When you're ready to submit your changes be sure to have a read of the "Pull Requests":http://github.com/guides/pull-requests guide. Note that you should notify wezm and/or dariusp and not the tricycle user.
 
 If you're new to git and/or GitHub they provide "additional guides":guides covering such things as the installation of git and setting up your GitHub account.
@@ -8,9 +17,16 @@ This is open source, so you get to work on whatever you want to… but we get to
 
 If you choose to work on a particular ticket please make us aware so that we don't double up. The simplest way to notify us is to comment in the issue.
 
-h2. Tests
+h2. Testing
 
-There are no tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most appreciated. Any contributed tests should be put in the r2/r2/tests directory and should run via nose from the project directory. I.e. 
+Any contributions that are user facing must work in all major browsers. At least the following should be tested:
+
+* Internet Explorer 7+
+* Current version of Mozilla Firefox
+* Current version of Google Chrome
+* Current version of Apple Safari
+
+There are few automated tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most appreciated. Any contributed tests should be put in the r2/r2/tests directory and should run via nose from the project directory. I.e. 
 
 <pre>cd lesswrong/r2
 nosetests</pre>
