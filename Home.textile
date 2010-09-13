@@ -3,4 +3,4 @@ Issues tracked on "Google Code":http://code.google.com/p/lesswrong/.
 
 See [[Hacking on Less Wrong]] and [[Contributing to Less Wrong]] to get started.
 
-A fork of the "Reddit codebase":http://code.reddit.com/.
+The "world's coolest":http://blog.reddit.com/2009/03/lesswrong-coolest-use-of-reddit-source.html fork of the "Reddit codebase":http://code.reddit.com/.
