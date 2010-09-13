@@ -36,8 +36,6 @@ Follow the remaining parts of the "the reddit start to finish guide":http://code
 
 h2. Post Setup
 
-Navigate to /reddits/create and create a reddit named lesswrong, with title "Less Wrong"
-
 Add a domain such as lesswrong.local an alias for localhost in your hosts file. E.g.
 
 <pre>127.0.0.1	localhost lesswrong.local</pre>
