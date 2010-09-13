@@ -33,10 +33,10 @@ If using Snow Leopard, you'll need to install zlib first:
 <pre>
 sudo port install zlib +universal
 </pre>
-
 <pre>
 sudo port selfupdate
-sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2 libxslt libyaml py25-yaml
+sudo port install py25-yaml +libyaml
+sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2 libxslt
 </pre>
 
 Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
@@ -44,6 +44,8 @@ Follow the remaining parts of the "the reddit start to finish guide":http://code
 h4. Ubuntu 8.10 and 9.04
 
 Install the following needed packages.
+
+Note that you will need to ensure your PyYAML is built against libyaml.
 
 Ubuntu 8.10:
 
@@ -95,9 +97,6 @@ Then you can install with:
 <pre>
 dpkg -i postgresql-8.2_8.2.7-1_i386.deb postgresql-client-8.2_8.2.7-1_i386.deb postgresql-client-common_87_all.deb postgresql-common_87_all.deb
 </pre>
-
-
-
 
 h2. Post Setup
 
