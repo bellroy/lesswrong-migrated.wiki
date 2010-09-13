@@ -107,7 +107,7 @@ Now get your postgres database started:
 initdb -D /usr/local/pgsql/data
 </pre>
 
-if this doesn't  work, postgres may not have its executables in your path. If you're on Linux, dpkg usually installs the postgres binaries in @/usr/lib/postgresql/8.2/bin/@. MacPorts puts them in @/opt/local/lib/postgresql82/bin/@. If you don't see either of those (and you're sure you installed postgresql, try running @find / -name "createdb" -print@.
+if this doesn't  work, postgres may not have its executables in your path. If you're on Linux, dpkg usually installs the postgres binaries in @/usr/lib/postgresql/8.2/bin/@. MacPorts puts them in @/opt/local/lib/postgresql82/bin/@. If you don't see either of those (and you're sure you installed postgresql) try running @find / -name "createdb" -print@.
 
 Wherever the binaries are, you can add that directory to your path, or just prepend it to each of the database commands in this section.
 
