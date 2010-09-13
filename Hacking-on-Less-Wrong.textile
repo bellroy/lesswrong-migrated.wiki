@@ -24,7 +24,7 @@ Less Wrong via Reddit has inherited a dependency on a specific, patched version 
 
 h4. Mac OS X
 
-Install the following needed packages using MacPorts.
+Install the following needed packages using "MacPorts":http://www.macports.org/.
 
 If using Snow Leopard, you'll need to install zlib first:
 <pre>
@@ -35,8 +35,6 @@ sudo port selfupdate
 sudo port install py25-yaml +libyaml
 sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2 libxslt
 </pre>
-
-Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
 
 h4. Ubuntu 8.x and 9.x
 
@@ -62,9 +60,21 @@ When memcached is installed it is not started by default. Start it manually now 
 sudo /etc/init.d/memcached restart
 </pre>
 
-Less Wrong, depends on PostgreSQL 8.2, which is an old version.
+Less Wrong depends on PostgreSQL 8.2, which is an old version.
 
-The "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinishIntrepid guide includes instructions on using snapshot.debian.net to install this older version of PostgreSQL on newer version of Ubuntu.
+If you are using Debian or Ubuntu you can install PostgreSQL 8.2 as follows:
+
+<pre>
+mkdir  postgres
+cd postgres
+
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/universe/p/postgresql-8.2/postgresql-8.2_8.2.7-1_i386.deb
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/universe/p/postgresql-8.2/postgresql-client-8.2_8.2.7-1_i386.deb
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/main/p/postgresql-common/postgresql-client-common_87_all.deb
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/main/p/postgresql-common/postgresql-common_87_all.deb
+
+sudo dpkg -i postgresql-8.2_8.2.7-1_i386.deb postgresql-client-8.2_8.2.7-1_i386.deb postgresql-client-common_87_all.deb postgresql-common_87_all.deb
+</pre>
 
 Alternatively there is a development branch in the LessWrong repository that supports postgres 8.3. To use this branch do the following:
 
@@ -77,10 +87,32 @@ h2. Post Setup
 
 h3. Prepare the database
 
+First create the data directory postgresql will use to store your data. As root, run:
+
+<pre>
+mkdir /usr/local/pgsql
+mkdir /usr/local/pgsql/data
+chown postgres /usr/local/pgsql/data
+</pre>
+
 Become the postgres user in order to do the database steps.
 
 <pre>
 sudo -u postgres -s
+</pre>
+
+Now get your postgres database started:
+
+<pre>
+initdb -D /usr/local/pgsql/data
+</pre>
+
+if this doesn't  work, postgres may not have its executables in your path. You can add  @/usr/lib/postgresql/8.2/bin/@ to your path, or just prepend it to each of the database commands in this section.
+
+Now start up the database server:
+
+<pre>
+postgres -D /usr/local/pgsql/data
 </pre>
 
 Create the databases.
@@ -135,6 +167,7 @@ cp example.ini development.ini
 
 Edit the @development.ini@ file and add the username you plan to use to the @admins =@ variable. E.g. admins = chester
 
+If you would like others on your local network to be able to access your server
 h3. Setup the development environment
 
 There are a number of python packages that are installed via a setup script. This script specifies specific versions of the packages that match the versions in use on production. Unfortunately some of these versions are no longer available via the automatic setup so its necessary to edit the @setup.py@ file first. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and remove the version so that it looks like:
@@ -151,21 +184,14 @@ WebHelpers==0.3.4
 
 Run the python setup which will download and install the python dependencies.
 
-Mac OS X and Ubuntu 8.10:
-
-<pre>
-cd lesswrong/r2
-sudo python setup.py develop
-</pre>
-
-Ubuntu 9.x:
-
-We must ensure that we use python 2.5 since this version of Ubuntu ships with python 2.6 as the default.
+It is important that we run the python setup using Python 2.5, not 2.6. First try running using @python2.5@ -- if that doesn't work, just use @python@.
 
 <pre>
 cd lesswrong/r2
 sudo python2.5 setup.py develop
 </pre>
+
+If you run the script using python2.6, you can wind up with scripts in your binaries folder that will cause less wrong to run in python2.6, which will not work. See the troubleshooting section for more.
 
 h3. Start the Less Wrong server
 
@@ -203,6 +229,10 @@ If starting the Less Wrong server fails with a python exception and you are usin
 The step to install the python dependancies (sudo python2.5 setup.py develop) should have used python 2.5 which will install a version of paster that uses python2.5.
 
 You can check which python version is used by looking at the first line of paster with @head `which paster`@.  For Ubuntu 9.x it should invoke python2.5.
+
+h4. "render_navlist returned unexpected keyword 'thing'"
+
+When you ran setup.py it installed a number of python libraries and two executables -- mako-render and paster. These come in python 2.5 and python2.6 flavors, and, sadly, if you have both installed, the 2.6 trumps. Run @head 'which paster'@ and @head 'which mako-render'@. Unless you're on a system which only has python2.5 installed, both of these should invoke python2.5, rather than just plain python. If they don't you can use your favorite editor to change them so they do.
 
 h2. Automated Tests
 
