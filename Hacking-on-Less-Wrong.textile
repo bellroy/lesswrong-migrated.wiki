@@ -54,5 +54,40 @@ h4. /bin/sh - no such file pg_setup
 
 Add <code>export PATH=$PATH:/opt/local/lib/postgresql82/bin</code> to your bash profile
 
+h2. Automated Tests
+
+h3. Setting up
+
+Whilst a bit limited as the moment there are some tests in the @r2/r2/tests/unit@ directory. To run these you will need a test database and the mocktest python package installed.
+
+The test databases are created in the same manner as the main ones. They have the same names with _test appended, you will probably need to be the postgres user to do this (@sudo -u postgres -s@):
+
+<pre>createdb -E utf8 reddit_test
+createdb -E utf8 changes_test
+createdb -E utf8 email_test
+createdb -E utf8 query_queue_test</pre>
+
+You will also need to load the functions in the reddit_test database (as the postgres user or the reddit database user):
+
+<pre>psql reddit_test < ../sql/functions.sql</pre>
+
+mocktest is available on GitHub. You can install it using one of the following methods:
+
+h4. Install mocktest from source
+
+<pre>git clone git://github.com/gfxmonk/mocktest.git
+cd mocktest
+sudo python setup.py install</pre>
+
+h4. Easy install mocktest
+
+<pre>sudo easy_install mocktest</pre>
+
+h3. Running tests
+
+Currently the test files must be run explicitly with nosetests. E.g.
+
+<pre>nosetests r2/tests/unit/test_filters.py</pre>
+
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
 [contributing]http://wiki.github.com/tricycle/lesswrong/contributing-to-less-wrong
