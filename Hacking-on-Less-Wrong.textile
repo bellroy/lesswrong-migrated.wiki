@@ -1,43 +1,51 @@
 h2. Setup
 
-Clone our fork.
+Fork the code (see the "GitHub guide":forking for details).
+
+If you just which to build and run the code yo can simply clone our repository instead of forking.
 
 <pre>
 git clone git://github.com/tricycle/lesswrong.git
 </pre>
 
-[Optional] Add reddit as a remote.
+h3. [Optional] Add reddit as a remote.
 
 <pre>
 git remote add reddit http://code.reddit.com/repo/reddit.git
 </pre>
 
-Update yourself
+h3. Update yourself
 
 <pre>
 git fetch
 git merge origin/master
 </pre>
 
-Install the prerequisites
+h3. Install the prerequisites
+
+Note these instructions assume Mac OS X. For Linux substitute @port@ with your distro's package manager and the equivalent package names.
+
 <pre>
 sudo port selfupdate
 sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx
 </pre>
 
-Follow the remaining parts of the [http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup the reddit start to finish guide].
+Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
 
 h2. Post Setup
 
-Navigate to /reddits/create and create a reddit named lesswrong, with title "Less Wrong" and domain lesswrong.local
+Navigate to /reddits/create and create a reddit named lesswrong, with title "Less Wrong"
 
-Add the domain as an alias for localhost in your hosts file
+Add a domain such as lesswrong.local an alias for localhost in your hosts file. E.g.
+
+<pre>127.0.0.1	localhost lesswrong.local</pre>
 
 Navigate to that domain
-
 
 h3. Troubleshooting
 
 h4. /bin/sh - no such file pg_setup
 
 Add <code>export PATH=$PATH:/opt/local/lib/postgresql82/bin</code> to your bash profile
+
+[forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
