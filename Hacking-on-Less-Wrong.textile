@@ -10,18 +10,11 @@ h3. (b) for our virtuous purposes (to contribute your changes back to us, for th
 
 Fork the code (see the "GitHub guide":forking for details), then @git clone@ your own repo. See "Contributing to Less Wrong":contributing for more.
 
-h3. [Optional] Add reddit as a remote.
+h3. Updating an old checkout
 
-<pre>
-git remote add reddit http://code.reddit.com/repo/reddit.git
-</pre>
+If you have previously cloned the lesswrong repository, use @git pull@ to pull in the latest changes.
 
-h3. Update yourself
-
-<pre>
-git fetch
-git merge origin/master
-</pre>
+See "Learn.github":http://learn.github.com/ to learn more about git.
 
 h3. Install the prerequisites
 
@@ -45,7 +38,7 @@ sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgre
 
 Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
 
-h4. Ubuntu 8.10 and 9.04
+h4. Ubuntu 8.x and 9.x
 
 Install the following needed packages.
 
@@ -57,13 +50,10 @@ Ubuntu 8.10:
 sudo apt-get install libyaml-0-1 libyaml-dev curl gettext libevent1 libfreetype6-dev libjpeg62-dev libkadm55 libpng12-dev comerr-dev libkrb5-dev libpq-dev memcached python-setuptools python-dev libxml2 libxml2-dev libxslt1.1 libxslt1-dev python-imaging git-core git-gui gitk subversion
 </pre>
 
-Ubuntu 9.04:
+Ubuntu 9.04, 9.10:
 
 <pre>
-sudo apt-get install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev
-sudo apt-get install curl gettext memcached
-sudo apt-get install python2.5-dev python-setuptools python-imaging
-sudo apt-get install git-core git-gui gitk subversion
+sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.5-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion
 </pre>
 
 When memcached is installed it is not started by default. Start it manually now with the following command. Note that memcached is started during a normal boot so you only have to do this after it is first installed. If memcached is not running then you will not be able to create accounts in Less Wrong because the captcha will not work.
@@ -72,34 +62,15 @@ When memcached is installed it is not started by default. Start it manually now 
 sudo /etc/init.d/memcached restart
 </pre>
 
-Less Wrong, like Reddit, depends on PostgreSQL 8.2, which is an old version.
+Less Wrong, depends on PostgreSQL 8.2, which is an old version.
 
-The "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish guide indicates that you should add snapshot.debian.net to sources.list. This does not work as snapshot.debian.net appears to have broken links.
+The "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinishIntrepid guide includes instructions on using snapshot.debian.net to install this older version of PostgreSQL on newer version of Ubuntu.
 
-Instead you can download the appropriate debs from ubuntu and install those.
-
-The packages are from hardy:
+Alternatively there is a development branch in the LessWrong repository that supports postgres 8.3. To use this branch do the following:
 
 <pre>
-http://packages.ubuntu.com/hardy/postgresql-8.2
-http://packages.ubuntu.com/hardy/postgresql-client-8.2
-http://packages.ubuntu.com/hardy/postgresql-client-common
-http://packages.ubuntu.com/hardy/postgresql-common
-</pre>
-
-The following will download the four debs (note that this is an Australian mirror, you may want to use a different one):
-
-<pre>
-wget http://ftp.iinet.net.au/pub/ubuntu/pool/universe/p/postgresql-8.2/postgresql-8.2_8.2.7-1_i386.deb
-wget http://ftp.iinet.net.au/pub/ubuntu/pool/universe/p/postgresql-8.2/postgresql-client-8.2_8.2.7-1_i386.deb
-wget http://ftp.iinet.net.au/pub/ubuntu/pool/main/p/postgresql-common/postgresql-client-common_87_all.deb
-wget http://ftp.iinet.net.au/pub/ubuntu/pool/main/p/postgresql-common/postgresql-common_87_all.deb
-</pre>
-
-Then you can install with:
-
-<pre>
-dpkg -i postgresql-8.2_8.2.7-1_i386.deb postgresql-client-8.2_8.2.7-1_i386.deb postgresql-client-common_87_all.deb postgresql-common_87_all.deb
+git checkout -b postgres-8.3 --track origin/postgres-8.3
+sudo aptitude install postgresql-8.3 
 </pre>
 
 h2. Post Setup
@@ -141,9 +112,13 @@ createuser --pwprompt --no-superuser --no-createdb --no-createrole reddit
 
 Cease being the postgres user by exiting the shell.
 
+<pre>
+exit
+</pre>
+
 h3. Setup the hosts
 
-Add a domain such as lesswrong.local as an alias for localhost in your hosts file. Do this by editing @/etc/hosts@ and either adding "lesswrong.local" to the existing "127.0.0.1" line or simply just add the following line in addition to any existing lines.
+Add a domain such as lesswrong.local as an alias for localhost in your hosts file. Do this by editing as root @/etc/hosts@ and either adding "lesswrong.local" to the existing "127.0.0.1" line or simply just add the following line in addition to any existing lines.
 
 <pre>
 127.0.0.1	lesswrong.local
@@ -162,10 +137,16 @@ Edit the @development.ini@ file and add the username you plan to use to the @adm
 
 h3. Setup the development environment
 
-Production uses psycopg2 2.0.8, but easy_install can't find old versions so we need to use whatever the current version is. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and remove the version so that it looks like:
+There are a number of python packages that are installed via a setup script. This script specifies specif versions of that packages that match the versions in use on production. Unfortunately some of these versions are no longer available via the automatic setup so its necessary to edit the @setup.py@ file first. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and remove the version so that it looks like:
 
 <pre>
 "psycopg2",
+</pre>
+
+and change the WebHelpers line to:
+
+<pre>
+WebHelpers==0.3.4
 </pre>
 
 Run the python setup which will download and install the python dependencies.
@@ -177,7 +158,7 @@ cd lesswrong/r2
 sudo python setup.py develop
 </pre>
 
-Ubuntu 9.04:
+Ubuntu 9.x:
 
 We must ensure that we use python 2.5 since this version of Ubuntu ships with python 2.6 as the default.
 
@@ -193,7 +174,7 @@ cd lesswrong/r2
 paster serve --reload development.ini port=8080
 </pre>
 
-h3. Initial configuration through Less Wrong
+h3. Initial configuration through the Less Wrong application
 
 # Navigate to "the domain":http://lesswrong.local:8080/ you defined above.
 # Click the "Register link":http://lesswrong.local:8080/login and create your account (with the username you set in @admins@)
@@ -201,9 +182,13 @@ h3. Initial configuration through Less Wrong
 # Navigate to "/categories/create":http://lesswrong.local:8080/categories/create
 # Create a category with name 'lesswrong', title 'Less Wrong'. Set it to 'restricted' and set the default sort order to 'blessed'. These settings mirror the real Less Wrong site. Note that when you click the 'create' button there will be no feedback but the category should have been created, so just navigate back to the main site.
 
+h3. Create some content
+
+To test everything is set up properly create a new article. If that works then you're good to go.
+
 h3. Troubleshooting
 
-h4. /bin/sh - no such file pg_setup
+h4. /bin/sh - no such file pg_setup (Mac OS X)
 
 Add <code>export PATH=$PATH:/opt/local/lib/postgresql82/bin</code> to your bash profile
 
@@ -213,11 +198,11 @@ If user registration fails and you keep being presented with new captchas then e
 
 h4. Can't start the Less Wrong server
 
-If starting the Less Wrong server fails with a python exception and you are using Ubuntu 9.04 then check that python 2.5 is being used.  Ubuntu 9.04 ships with python 2.6 as the default python.
+If starting the Less Wrong server fails with a python exception and you are using Ubuntu 9.x then check that python 2.5 is being used.  Ubuntu 9.x ships with python 2.6 as the default python.
 
 The step to install the python dependancies (sudo python2.5 setup.py develop) should have used python 2.5 which will install a version of paster that uses python2.5.
 
-You can check which python version is used by looking at the first line of paster with @less `which paster`@.  For Ubuntu 9.04 it should invoke python2.5.
+You can check which python version is used by looking at the first line of paster with @head `which paster`@.  For Ubuntu 9.x it should invoke python2.5.
 
 h2. Automated Tests
 
