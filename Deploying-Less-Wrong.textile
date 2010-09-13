@@ -1,5 +1,3 @@
-h1. Deploying Less Wrong
-
 The page documents the environment and process necessary to deploy Less Wrong.
 The steps were verified in an Ubuntu 10.04 environment but should also work on
 Mac OS X as well.
