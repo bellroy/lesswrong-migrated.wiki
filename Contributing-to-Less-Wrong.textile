@@ -2,22 +2,22 @@ To contribute to Less Wrong you will need to first get an instance of the code u
 
 If you're new to git and/or GitHub they provide "additional guides":guides covering such things as the installation of git and setting up your GitHub account.
 
-h2. Coding Style
+h2. Priorities
 
-You should follow the coding style of the existing code.
+This is open source, so you get to work on whatever you want to… but we get to choose what to accept into our codebase and onto the site. Our priorities are indicated in the "Google code tickets":tickets. We've labelled as "ContributionsWelcome":contributions-welcome those things we think you wonderful people might want to help us with, and "LeaveItToUs":contributions-leaveittous those things that we're either working on, or very opinionated about.
 
 h2. Tests
 
-There are no tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most apprecicated. Any contributed tests should be put in the r2/r2/tests directory and should run via nose from the project directory. I.e. 
+There are no tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most appreciated. Any contributed tests should be put in the r2/r2/tests directory and should run via nose from the project directory. I.e. 
 
 <pre>cd lesswrong/r2
 nosetests</pre>
 
 For more details on how to write tests have a read of the "testing chaper in the Pylons book":pylons-testing.
 
-h2. Priorities
+h2. Coding Style
 
-This is open source, so you get to work on whatever you want to… but we get to choose what to accept into our codebase and onto the site. Our priorities are indicated in the "Google code tickets":tickets. We've labelled as "ContributionsWelcome":contributions-welcome those things we think you wonderful people might want to help us with, and "LeaveItToUs":contributions-leaveittous those things that we're either working on, or very opinionated about.
+You should follow the coding style of the existing code.
 
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
 [guides]http://github.com/guides/home
