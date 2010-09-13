@@ -137,7 +137,7 @@ Edit the @development.ini@ file and add the username you plan to use to the @adm
 
 h3. Setup the development environment
 
-There are a number of python packages that are installed via a setup script. This script specifies specif versions of that packages that match the versions in use on production. Unfortunately some of these versions are no longer available via the automatic setup so its necessary to edit the @setup.py@ file first. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and remove the version so that it looks like:
+There are a number of python packages that are installed via a setup script. This script specifies specific versions of the packages that match the versions in use on production. Unfortunately some of these versions are no longer available via the automatic setup so its necessary to edit the @setup.py@ file first. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and remove the version so that it looks like:
 
 <pre>
 "psycopg2",
