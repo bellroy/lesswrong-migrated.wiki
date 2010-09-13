@@ -1,0 +1,21 @@
+To contribute to Less Wrong you will need to first get an instance of the code up and running so that you can make and test your changes. Follow the instructions on the "hacking on less wrong":hacking page to do that, *with one exception*: Instead of just cloning our git repository you should fork it. Follow the instructions that GitHub have on "forking a project and contributing your changes back":forking to contribute changes.
+
+If you're new to git and/or GitHub they provide "additional guides":guides covering such things as the installation of git and setting up your GitHub account.
+
+h2. Coding Style
+
+You should follow the coding style of the existing code.
+
+h2. Tests
+
+There are no tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most apprecicated. Any contributed tests should be put in the r2/r2/tests directory and should run via nose from the project directory. I.e. 
+
+<pre>cd lesswrong/r2
+nosetests</pre>
+
+For more details on how to write tests have a read of the "testing chaper in the Pylons book":pylons-testing.
+
+[forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
+[guides]http://github.com/guides/home
+[hacking]http://wiki.github.com/tricycle/lesswrong/hacking-on-lesswrong
+[pylons-testing]http://pylonsbook.com/alpha1/testing
