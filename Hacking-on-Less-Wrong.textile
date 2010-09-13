@@ -294,7 +294,7 @@ h2. Automated Tests
 
 h3. Setting up
 
-Whilst a bit limited as the moment there are some tests in the @r2/r2/tests/unit@ directory. To run these you will need a test database and the mocktest python package installed.
+Whilst a bit limited at the moment there are some tests in the @r2/r2/tests/unit@ directory. To run these you will need a test database and the mocktest python package installed.
 
 The test databases are created in the same manner as the main ones. They have the same names with _test appended, you will probably need to be the postgres user to do this (@sudo -u postgres -s@):
 
