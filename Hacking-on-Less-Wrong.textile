@@ -4,6 +4,8 @@ h3. (a) for your own evil purposes (just build and run it)
 
 <pre>
 git clone git://github.com/tricycle/lesswrong.git
+cd lesswrong
+git submodule update --init
 </pre>
 
 h3. (b) for our virtuous purposes (to contribute your changes back to us, for the greater good - think of the children!)
@@ -278,3 +280,11 @@ Currently the test files must be run explicitly with nosetests. E.g.
 
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
 [contributing]http://wiki.github.com/tricycle/lesswrong/contributing-to-less-wrong
+
+h2. Manual Tests
+
+There is also a manual test script that will step you through a manual test of the site. To run it you will need `ruby` and `rake` installed:
+
+<pre>
+rake test:manual
+</pre>
