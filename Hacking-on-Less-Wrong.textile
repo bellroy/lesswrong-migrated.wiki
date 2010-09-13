@@ -25,8 +25,9 @@ git merge origin/master
 
 h3. Install the prerequisites
 
-Note these instructions assume Mac OS X. For Linux substitute @port@ with your distro's package manager and the equivalent package names.
+h4. Mac OS X
 
+Install the following needed packages using MacPorts.
 <pre>
 sudo port selfupdate
 sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2 libxslt libyaml py25-yaml
@@ -34,9 +35,21 @@ sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgre
 
 Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
 
-h3. PostgreSQL on Ubuntu
+h4. Ubuntu 8.10
 
-In order to get PostgreSQL 8.2 on Ubuntu the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish guide indicates that you should add snapshot.debian.net to sources.list.  This does not work as snapshot.debian.net appears to have broken links.
+Install the following needed packages.
+<pre>
+sudo apt-get install libyaml-0-1 libyaml-dev curl gettext libevent1 libfreetype6-dev libjpeg62-dev libkadm55 libpng12-dev comerr-dev libkrb5-dev libpq-dev memcached python-setuptools python-dev libxml2 libxml2-dev libxslt1.1 libxslt1-dev python-imaging git-core git-gui gitk subversion
+</pre>
+
+When memcached is installed it is not started by default. Start it manually now with the following command. Note that memcached is started during a normal boot so you only have to do this after it is first installed. If memcached is not running then you will not be able to create accounts in Less Wrong because the captcha will not work.
+<pre>
+sudo /etc/init.d/memcached restart
+</pre>
+
+Less Wrong, like Reddit, depends on PostgreSQL 8.2, which is an old version. 
+
+The "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish guide indicates that you should add snapshot.debian.net to sources.list. This does not work as snapshot.debian.net appears to have broken links.
 
 Instead you can download the appropriate debs from ubuntu and install those.
 
@@ -63,23 +76,91 @@ dpkg -i postgresql-8.2_8.2.7-1_i386.deb postgresql-client-8.2_8.2.7-1_i386.deb p
 
 h2. Post Setup
 
-Add a domain such as lesswrong.local an alias for localhost in your hosts file. E.g.
+h3. Prepare the database
 
-<pre>127.0.0.1	localhost lesswrong.local</pre>
+Become the postgres user in order to do the database steps.
+<pre>
+sudo -u postgres -s
+</pre>
 
-# Copy the example.ini file to development.ini
-# Edit the development.ini and add the username you plan to use to the @admins =@ variable. E.g. admins = chester
-# Navigate to "the domain":http://lesswrong.local:8080/ you defined above
-# Click the "Register link":http://lesswrong.local:8080/login and create your account (with the username you set in @admins@
+Create the databases.
+<pre>
+createdb -E utf8 reddit
+createdb -E utf8 changes
+createdb -E utf8 email
+createdb -E utf8 query_queue
+createdb -E utf8 reddit_test
+createdb -E utf8 changes_test
+createdb -E utf8 email_test
+createdb -E utf8 query_queue_test
+</pre>
+
+Add the functions to the databases.
+<pre>
+cd lesswrong/sql/
+psql reddit < functions.sql
+psql reddit_test < functions.sql
+</pre>
+
+Create the user using a password of "password". Note that the password that you enter must match the password specified in the @lesswrong/r2/development.ini@ file (which we will create below).
+<pre>
+createuser --pwprompt --no-superuser --no-createdb --no-createrole reddit
+</pre>
+
+h3. Setup the hosts
+
+Add a domain such as lesswrong.local as an alias for localhost in your hosts file. Do this by editing @/etc/hosts@ and either adding "lesswrong.local" to the existing "127.0.0.1" line or simply just add the following line in addition to any existing lines.
+<pre>
+127.0.0.1	lesswrong.local
+</pre>
+
+h3. Create the development.ini file
+
+Create an initial @development.ini@ file with the following.
+<pre>
+cd lesswrong/r2/
+cp example.ini development.ini
+</pre>
+
+Edit the @development.ini@ and add the username you plan to use to the @admins =@ variable. E.g. admins = chester
+
+h3. Setup the development environment
+
+Production uses psycopg2 2.0.8, but easy_install can't find this version so we need to use 2.0.9. Edit the @lesswrong/r2/setup.py@ file, find the psycopg2 line and change the version from 2.0.8 to 2.0.9.
+<pre>
+psycopg2==2.0.9
+</pre>
+
+Run the setup with the following which will download and install python dependencies.
+<pre>
+cd lesswrong/r2
+sudo python setup.py develop
+</pre>
+
+h3. Start the Less Wrong server
+
+<pre>
+cd lesswrong/r2
+paster serve --reload development.ini port=8080
+</pre>
+
+h3. Initial configuration through Less Wrong
+
+# Navigate to "the domain":http://lesswrong.local:8080/ you defined above.
+# Click the "Register link":http://lesswrong.local:8080/login and create your account (with the username you set in @admins@)
 # Click the 'Turn admin on' button
 # Navigate to "/categories/create":http://lesswrong.local:8080/categories/create
-## Create a category with name 'lesswrong', title 'Less Wrong'. Set it to 'restricted' and set the default sort order to 'blessed'. These setting mirror the real Less Wrong site.
+# Create a category with name 'lesswrong', title 'Less Wrong'. Set it to 'restricted' and set the default sort order to 'blessed'. These settings mirror the real Less Wrong site. Note that when you click the 'create' button there will be no feedback but the category should have been created, so just navigate back to the main site.
 
 h3. Troubleshooting
 
 h4. /bin/sh - no such file pg_setup
 
 Add <code>export PATH=$PATH:/opt/local/lib/postgresql82/bin</code> to your bash profile
+
+h4. Can't register user in Less Wrong
+
+If user registration fails and you keep being presented with new captchas then ensure that memcached is running. You will not be able to register a user if memcached is not running.
 
 h2. Automated Tests
 
