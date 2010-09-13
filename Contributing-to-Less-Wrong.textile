@@ -4,7 +4,7 @@ If you're new to git and/or GitHub they provide "additional guides":guides cover
 
 h2. Priorities
 
-This is open source, so you get to work on whatever you want to… but we get to choose what to accept into our codebase and onto the site. Our priorities are indicated in the "Google code tickets":tickets. We've labelled as "ContributionsWelcome":contributions-welcome those things we think you wonderful people might want to help us with, and "LeaveItToUs":contributions-leaveittous those things that we're either working on, or very opinionated about.
+This is open source, so you get to work on whatever you want to… but we get to choose what to accept into our codebase and onto the site. Our priorities are indicated in the "Google code tickets":tickets. We've labelled as "ContributionsWelcome":contributions-welcome those things we think you wonderful people might want to help us with, and "LeaveItToUs":contributions-leaveittous those things that we're either working on, or very opinionated about. All contributions are welcome… but if we're busy with other things our attention will fall more quickly on "welcome":contributions-welcome contributions.
 
 h2. Tests
 
