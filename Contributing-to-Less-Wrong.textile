@@ -17,10 +17,12 @@ For more details on how to write tests have a read of the "testing chaper in the
 
 h2. Priorities
 
-This is open source, so you get to work on whatever you want to… but we get to choose what to accept into our codebase and onto the site. Our priorities are indicated in the "Google code tickets":tickets. We've labelled as "ContributionsWelcome":http://code.google.com/p/lesswrong/issues/list?can=2&q=ContributionsWelcome+-Priority%3ALow&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles those things we think you wonderful people might want to help us with, and "LeaveItToUs":http://code.google.com/p/lesswrong/issues/list?can=2&q=LeaveItToUs&colspec=ID+Type+Status+Priority+Milestone+Owner+Summary&cells=tiles those things that we're either working on, or very opinionated about.
+This is open source, so you get to work on whatever you want to… but we get to choose what to accept into our codebase and onto the site. Our priorities are indicated in the "Google code tickets":tickets. We've labelled as "ContributionsWelcome":contributions-welcome those things we think you wonderful people might want to help us with, and "LeaveItToUs":contributions-leaveittous those things that we're either working on, or very opinionated about.
 
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
 [guides]http://github.com/guides/home
 [hacking]http://wiki.github.com/tricycle/lesswrong/hacking-on-less-wrong
 [pylons-testing]http://pylonsbook.com/alpha1/testing
 [tickets]http://code.google.com/p/lesswrong/issues/list
+[contributions-welcome]http://code.google.com/p/lesswrong/issues/list?can=2&q=Contributions:Welcome&sort=milestone+priority&colspec=ID%20Type%20Status%20Priority%20Milestone%20Owner%20Summary
+[contributions-leaveittous]http://code.google.com/p/lesswrong/issues/list?can=2&q=Contributions:LeaveItToUs&colspec=ID%20Type%20Status%20Priority%20Milestone%20Owner%20Summary
