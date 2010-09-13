@@ -34,6 +34,33 @@ sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgre
 
 Follow the remaining parts of the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish#Runthesetup.
 
+h3. PostgreSQL on Ubuntu
+
+In order to get PostgreSQL 8.2 on Ubuntu the "the reddit start to finish guide":http://code.reddit.com/wiki/RedditStartToFinish guide indicates that you should add snapshot.debian.net to sources.list.  This does not work as snapshot.debian.net appears to have broken links.
+
+Instead you can download the appropriate debs from ubuntu and install those.
+
+The packages are from hardy:
+<pre>
+http://packages.ubuntu.com/hardy/postgresql-8.2
+http://packages.ubuntu.com/hardy/postgresql-client-8.2
+http://packages.ubuntu.com/hardy/postgresql-client-common
+http://packages.ubuntu.com/hardy/postgresql-common
+</pre>
+
+The following will download the four debs (note that this is an Australian mirror, you may want to use a different one):
+<pre>
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/universe/p/postgresql-8.2/postgresql-8.2_8.2.7-1_i386.deb
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/universe/p/postgresql-8.2/postgresql-client-8.2_8.2.7-1_i386.deb
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/main/p/postgresql-common/postgresql-client-common_87_all.deb
+wget http://ftp.iinet.net.au/pub/ubuntu/pool/main/p/postgresql-common/postgresql-common_87_all.deb
+</pre>
+
+Then you can install with:
+<pre>
+dpkg -i postgresql-8.2_8.2.7-1_i386.deb postgresql-client-8.2_8.2.7-1_i386.deb postgresql-client-common_87_all.deb postgresql-common_87_all.deb
+</pre>
+
 h2. Post Setup
 
 Add a domain such as lesswrong.local an alias for localhost in your hosts file. E.g.
