@@ -26,6 +26,12 @@ Any contributions that are user facing must work in all major browsers. At least
 * Current version of Google Chrome
 * Current version of Apple Safari
 
+There is a manual test script that will step you through some tests of the sites core functionality. Additions to the manual test script are welcomed, especially if you intend to contribute user facing changes. To run the manual test script you will need `ruby` and `rake` installed, then run the following from the top level of the Less Wrong codebase and follow the prompts:
+
+<pre>
+rake test:manual
+</pre>
+
 There are few automated tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most appreciated. Any contributed tests should be put in the r2/r2/tests directory and should run via nose from the project directory. I.e. 
 
 <pre>cd lesswrong/r2
