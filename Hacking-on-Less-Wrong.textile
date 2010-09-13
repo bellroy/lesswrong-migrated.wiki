@@ -1,12 +1,14 @@
 h2. Setup
 
-Fork the code (see the "GitHub guide":forking for details).
-
-If you just which to build and run the code yo can simply clone our repository instead of forking.
+h3. (a) for your own evil purposes (just build and run it)
 
 <pre>
 git clone git://github.com/tricycle/lesswrong.git
 </pre>
+
+h3. (b) for our virtuous purposes (to contribute your changes back to us, for the greater good - think of the children!)
+
+Fork the code (see the "GitHub guide":forking for details), then @git clone@ your own repo. See "Contributing to Less Wrong":contributing for more.
 
 h3. [Optional] Add reddit as a remote.
 
@@ -49,3 +51,4 @@ h4. /bin/sh - no such file pg_setup
 Add <code>export PATH=$PATH:/opt/local/lib/postgresql82/bin</code> to your bash profile
 
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
+[contributing]http://wiki.github.com/tricycle/lesswrong/contributing-to-less-wrong
