@@ -25,6 +25,10 @@ git merge origin/master
 
 h3. Install the prerequisites
 
+h4. memcached notes
+
+Less Wrong via Reddit has inherited a dependency on a specific, patched version of memcached as detailed here: "http://code.reddit.com/wiki/MemcachedChanges":http://code.reddit.com/wiki/MemcachedChanges. If you run a version prior to 1.4 it will work without the patch although you karma values may overflow and be show as large numbers. There were changes made in memcached 1.4 that make it raise errors when trying to increment by a negative number or vice-versa. As a result Less Wrong does not work properly with memcached >= 1.4.
+
 h4. Mac OS X
 
 Install the following needed packages using MacPorts.
