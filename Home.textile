@@ -1,5 +1,4 @@
-The code behind the rationalists community at lesswrong.com.
+The code behind the rationalists community at "lesswrong.com":http://lesswrong.com/.
+Issues tracked on "Google Code":http://code.google.com/p/lesswrong/.
 
-A fork of the Reddit (http://www.reddit.com/) codebase.
-
-Issues tracked on Google Code at http://code.google.com/p/lesswrong/.
+A fork of the "Reddit codebase":(http://www.reddit.com/).
