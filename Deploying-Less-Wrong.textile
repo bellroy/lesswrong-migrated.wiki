@@ -20,7 +20,6 @@ sudo ruby setup.rb --no-format-executable
 </pre>
 
 h3. Install gems
-
 <pre>
 sudo gem install capistrano capistrano-ext right_aws erubis activesupport rake treetop --no-ri --no-rdoc
 </pre>
@@ -31,9 +30,14 @@ If you run into any problems with the gems, these versions are known to work:
 * capistrano (2.5.19)
 * capistrano-ext (1.2.1)
 * erubis (2.6.6)
-* right_aws (2.0.0)  !! NOTE: you must *not* have the aws gem installed
+* right_aws (2.0.0)
 * rake (0.8.7)
 * treetop (1.4.8)
+
+*NOTE:* You must *not* have the aws gem installed. If you're not sure whether you do, you won't after:
+<pre>
+gem list aws | grep aws && sudo gem uninstall aws
+</pre>
 
 h3. Credentials
 
