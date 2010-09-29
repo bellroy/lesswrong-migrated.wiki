@@ -297,7 +297,7 @@ h3. Debugging LessWrong in Eclipse
 # create a new run configuration
 # set the project to the project you just created
 # set the main module as /usr/local/bin/paster
-# set the arguments to point to the development.ini you created
+# set the arguments to point to the development.ini you created. Critically note that reload is not present.
 serve /home/keefe/lib/lesswrong/r2/development.ini port=8080
 # set the working directory to 
 ${workspace_loc:lw/src/lesswrong/r2}
