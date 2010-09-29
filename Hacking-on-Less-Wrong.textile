@@ -130,9 +130,6 @@ I have not been able to get it to work on localhost:8080 or with a different por
 
 On my first install, setting up psycopg2 failed, but I think this was a server failure on my new machine with the same system it was not required. 
 
-Unfortunately, the new system 
-
-
 
 h2. Post Setup
 
@@ -291,6 +288,21 @@ You can check which python version is used by looking at the first line of paste
 h4. "render_navlist returned unexpected keyword 'thing'"
 
 When you ran setup.py it installed a number of python libraries and two executables -- mako-render and paster. These come in python 2.5 and python2.6 flavors, and, sadly, if you have both installed, the 2.6 trumps. Run @head 'which paster'@ and @head 'which mako-render'@. Unless you're on a system which only has python2.5 installed, both of these should invoke python2.5, rather than just plain python. If they don't you can use your favorite editor to change them so they do.
+
+h3. Debugging LessWrong in Eclipse
+
+# install pydev or aptana studio 3. I've tested plugin, not standalone. 
+# create a pydev project selecting python2.5 dialect AND interpreter
+# import the lesswrong code as a linked entry, but not a virtual folder. 
+# create a new run configuration
+# set the project to the project you just created
+# set the main module as /usr/local/bin/paster
+# set the arguments to point to the development.ini you created
+serve /home/keefe/lib/lesswrong/r2/development.ini port=8080
+# set the working directory to 
+${workspace_loc:lw/src/lesswrong/r2}
+
+now, you can set breakpoints and debug at your leisure. 
 
 h2. Automated Tests
 
