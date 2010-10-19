@@ -1,0 +1,1 @@
+My user profile, http://lesswrong.com/user/mindspillage , does not exist (accessing it gets "The page you requested does not exist")--even though I am registered and able to post/accumulate karma. 
