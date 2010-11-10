@@ -12,15 +12,19 @@ sudo aptitude install ruby-full git-core build-essential
 
 h3. Install rubygems v1.3.7+
 
+<notextile>
 <pre>
 wget http://production.cf.rubygems.org/rubygems/rubygems-1.3.7.tgz
 tar zxf rubygems-1.3.7.tgz
 cd rubygems-1.3.7
 sudo ruby setup.rb --no-format-executable
 </pre>
+</notextile>
 
 h3. Install gems
+<notextile>
 <pre>sudo gem install capistrano capistrano-ext right_aws erubis activesupport rake treetop --no-ri --no-rdoc</pre>
+</notextile>
 
 If you run into any problems with the gems, these versions are known to work:
 
@@ -43,7 +47,7 @@ To deploy to production you will need the following:
 * Access to the tricycle capistrano repository.
 * The Trike Amazon access key and secret key.
 * The <abbr title="Amazon Machine Image">ami</abbr> root password.
-* Your ssh key added to the authorized_keys foe the www-data user on the ami.
+* Your ssh key added to the authorized_keys for the www-data user on the ami.
 
 h2. Process
 
