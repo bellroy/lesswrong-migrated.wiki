@@ -1,4 +1,4 @@
-For historical reasons Less Wrong uses Google Code to track issues, bugs and feature requests: "http://code.google.com/p/lesswrong/issues/list":http://code.google.com/p/lesswrong/issues/list
+For historical reasons Less Wrong uses Google Code to track issues, bugs and feature requests: [http://code.google.com/p/lesswrong/issues/list](http://code.google.com/p/lesswrong/issues/list)
 
 Anyone is able to report issues, you may be prompted to log in with a Google account though.
 
