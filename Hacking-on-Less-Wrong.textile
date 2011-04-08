@@ -10,14 +10,16 @@ git submodule update --init
 
 h3. (b) for our virtuous purposes (to contribute your changes back to us, for the greater good - think of the children!)
 
-Fork the code (see the "GitHub guide":forking for details), then @git clone@ your own repo. See "Contributing to Less Wrong":contributing for more.
+Fork the code (see the "GitHub guide":forking for details), then @git clone@
+your own repo. See "Contributing to Less Wrong":contributing for more.
 
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
 [contributing]http://wiki.github.com/tricycle/lesswrong/contributing-to-less-wrong
 
 h3. Updating an old checkout
 
-If you have previously cloned the lesswrong repository, use @git pull@ to pull in the latest changes.
+If you have previously cloned the lesswrong repository, use @git pull@ to pull
+in the latest changes.
 
 See "Learn.github":http://learn.github.com/ to learn more about git.
 
@@ -25,8 +27,9 @@ h3. Install the prerequisites
 
 h4. Mac OS X
 
-Install the following needed packages using a package manager such as "MacPorts":http://www.macports.org/.
-If using Snow Leopard, you'll need to install zlib first:
+Install the following needed packages using a package manager such as
+"MacPorts":http://www.macports.org/.  If using Snow Leopard, you'll need to
+install zlib first:
 
 <pre>
 sudo port install zlib +universal
@@ -40,7 +43,7 @@ sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgre
 
 h4. Ubuntu 10.04 LTS
 
-Install the following packages: <!-- Note that you will need to ensure your PyYAML is built against libyaml. -->
+Install the following packages:
 
 <pre>
 sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent-dev
@@ -48,18 +51,24 @@ sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libj
 
 h4. memcached
 
-Less Wrong via Reddit has inherited a dependency on a specific, patched version of memcached as detailed here:
+Less Wrong via Reddit has inherited a dependency on a specific, patched version
+of memcached as detailed here:
 "http://code.reddit.com/wiki/MemcachedChanges":http://code.reddit.com/wiki/MemcachedChanges.
-If you run a version prior to 1.4 it will work without the patch although you karma values may overflow and be
-show as large numbers. There were changes made in memcached 1.4 that make it raise errors when trying to increment
-by a negative number or vice-versa. As a result Less Wrong does not work properly with memcached >= 1.4.
+If you run a version prior to 1.4 it will work without the patch although you
+karma values may overflow and be show as large numbers. There were changes made
+in memcached 1.4 that make it raise errors when trying to increment by a
+negative number or vice-versa. As a result Less Wrong does not work properly
+with memcached >= 1.4.
 
-It is recommended that you manually install memcached 1.2.5 and apply the patch linked in the page above.
+It is recommended that you manually install memcached 1.2.5 and apply the patch
+linked in the page above.
 
-When memcached is installed it is not started by default. Start it manually now with the following command
-(on Ubuntu). Note that memcached is started during a normal boot so you only have to do this after it is first installed.
-If memcached is not running then you will not be able to create accounts in Less Wrong because the captcha will not work
-and trying to view articles will raise a Timeout error.
+When memcached is installed it is not started by default. Start it manually now
+with the following command (on Ubuntu). Note that memcached is started during a
+normal boot so you only have to do this after it is first installed.  If
+memcached is not running then you will not be able to create accounts in Less
+Wrong because the captcha will not work and trying to view articles will raise
+a Timeout error.
 
 <pre>
 sudo /etc/init.d/memcached restart
@@ -88,7 +97,13 @@ sudo -u postgres -s
 Now get your postgres database started:
 
 
-This next session requires you to run some of the postgres executables. If they don't  work, postgres may not have its executables in your path. If you're on Linux, dpkg usually installs the postgres binaries in @/usr/lib/postgresql/8.2/bin/@. MacPorts puts them in @/opt/local/lib/postgresql82/bin/@. If you don't see either of those (and you're sure you installed postgresql) try running @find / -name "createdb" -print@.
+This next session requires you to run some of the postgres executables. If they
+don't work, postgres may not have its executables in your path. If you're on
+Linux, dpkg usually installs the postgres binaries in
+@/usr/lib/postgresql/8.2/bin/@. MacPorts puts them in
+@/opt/local/lib/postgresql82/bin/@. If you don't see either of those (and
+you're sure you installed postgresql) try running
+@find / -name "createdb" -print@.
 
 Wherever the binaries are, you can add that directory to your path by editing the file @~/.bashrc@. Just add a line with @export PATH=$PATH:/usr/lib/postgresql/8.2/bin@ or @export PATH=$PATH:/opt/local/lib/postgresql82/bin@ or @export PATH=$PATH:/wherever/you/found/the/postgres/binaries@. Save, close, and either run @bash@ or open a new terminal to set the new path.
 
@@ -130,7 +145,9 @@ psql reddit < functions.sql
 psql reddit_test < functions.sql
 </pre>
 
-Create the database user using the password: "password", when prompted. Note that the password that you enter must match the password specified in the @lesswrong/r2/development.ini@ file (which we will create below).
+Create the database user using the password: "password", when prompted. Note
+that the password that you enter must match the password specified in the
+@lesswrong/r2/development.ini@ file (which we will create below).
 
 <pre>
 createuser --pwprompt --no-superuser --no-createdb --no-createrole reddit
@@ -144,7 +161,10 @@ exit
 
 h3. Setup the hosts
 
-Add a domain such as lesswrong.local as an alias for localhost in your hosts file. Do this by editing as root @/etc/hosts@ and either adding "lesswrong.local" to the existing "127.0.0.1" line or simply just add the following line in addition to any existing lines.
+Add a domain such as lesswrong.local as an alias for localhost in your hosts
+file. Do this by editing as root @/etc/hosts@ and either adding
+"lesswrong.local" to the existing "127.0.0.1" line or simply just add the
+following line in addition to any existing lines.
 
 <pre>
 127.0.0.1	lesswrong.local
@@ -159,21 +179,29 @@ cd lesswrong/r2/
 cp example.ini development.ini
 </pre>
 
-Edit the @development.ini@ file and add the username you plan to use for youy Less Wrong account in the application to the @admins =@ variable. E.g.
+Edit the @development.ini@ file and add the username you plan to use for your
+Less Wrong account in the application to the @admins =@ variable. E.g.
 
 <pre>
 admins = chester
 </pre>
 
-If you would like others on your local network to be able to access your server, you will also want to edit @monitored_servers@, @authorized_cnames@ and @domain@ to equal the address of your box.
+If you would like others on your local network to be able to access your
+server, you will also want to edit @monitored_servers@, @authorized_cnames@ and
+@domain@ to equal the address of your box.
 
-Also have a look at the karma variables -- especially @karma_to_post@. If you're deploying quickly it may be annoying to have none of your users able to post at first.
+Also have a look at the karma variables -- especially @karma_to_post@. If
+you're deploying quickly it may be annoying to have none of your users able to
+post at first.
 
 h3. Setup the development environment
 
-There are a number of python packages that are installed via a setup script. This script specifies specific versions of the packages that match the versions in use on production.
+There are a number of python packages that are installed via a setup script.
+This script specifies specific versions of the packages that match the versions
+in use on production.
 
-Run the python setup script, which will download and install the python dependencies.
+Run the python setup script, which will download and install the python
+dependencies.
 
 <pre>
 cd lesswrong/r2
@@ -191,7 +219,8 @@ paster serve --reload development.ini port=8080
 
 h3. Initial configuration through the Less Wrong application
 
-Now the application should be running. You need to open it up in your browser and do some initial configuration.
+Now the application should be running. You need to open it up in your browser
+and do some initial configuration.
 
 # Navigate to "the domain":http://lesswrong.local:8080/ you defined in the @development.ini@ file.
 # Click the "Register link":http://lesswrong.local:8080/login and create your account (with the username you set in @admins@)
@@ -201,7 +230,8 @@ Now the application should be running. You need to open it up in your browser an
 
 h3. Create some content
 
-To test everything is set up properly create a new article. If that works then you're good to go.
+To test everything is set up properly create a new article. If that works then
+you're good to go.
 
 h3. Troubleshooting
 
@@ -211,7 +241,9 @@ Add <code>/opt/local/lib/postgresql82/bin</code> to your PATH.
 
 h4. Can't register user in Less Wrong
 
-If user registration fails and you keep being presented with new captchas then ensure that memcached is running. You will not be able to register a user if memcached is not running.
+If user registration fails and you keep being presented with new captchas then
+ensure that memcached is running. You will not be able to register a user if
+memcached is not running.
 
 h3. Debugging LessWrong in Eclipse
 
@@ -232,11 +264,14 @@ h2. Automated Tests
 
 h3. Setting up
 
-Whilst a bit limited at the moment there are some tests in the @r2/r2/tests/unit@ directory. To run these you will need a test database and the @mocktest@ python package installed.
+Whilst a bit limited at the moment there are some tests in the
+@r2/r2/tests/unit@ directory. To run these you will need a test database and
+the @mocktest@ python package installed.
 
 The test databases shouldl have been created in "Create the databases" above.
 
-mocktest is available on GitHub. You can install it using one of the following methods:
+mocktest is available on GitHub. You can install it using one of the following
+methods:
 
 h4. Install mocktest from source
 
@@ -256,8 +291,10 @@ Currently the test files must be run explicitly with nosetests. E.g.
 
 h2. Manual Tests
 
-There is also a manual test script that will step you through a manual test of the site. To run it you will need `ruby` and `rake` installed:
+There is also a manual test script that will step you through a manual test of
+the site. To run it you will need `ruby` and `rake` installed:
 
 <pre>
 rake test:manual
 </pre>
+
