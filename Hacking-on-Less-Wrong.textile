@@ -204,7 +204,7 @@ h4. Create the Less Wrong category
 h4. Create the Discussions category
 
 # Navigate back to "/categories/create":http://lesswrong.local:8080/categories/create
-# Create a category with name 'discussions', title 'Less Wrong Discussion'. Set the type to 'public' and set the default listing to 'new'. These settings mirror the real Less Wrong site. Note that when you click the 'create' button there will be no feedback but the category should have been created, so just navigate back to the main site.
+# Create a category with name 'discussion', title 'Less Wrong Discussion'. Set the type to 'public' and set the default listing to 'new'. These settings mirror the real Less Wrong site. Note that when you click the 'create' button there will be no feedback but the category should have been created, so just navigate back to the main site.
 
 If you wish to completely mirror the settings on the live site there is some additional configuration of the discussion category. This is performed by running a script:
 
