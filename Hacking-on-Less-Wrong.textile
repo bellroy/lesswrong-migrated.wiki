@@ -38,12 +38,25 @@ sudo port install py25-yaml +libyaml
 sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2 libxslt
 </pre>
 
+h5. GeoIP Database
+
+You may also need to download and unzip a GeoIP database, for example:
+
+<pre>
+mkdir -p public/files
+cd public/files
+curl -O http://geolite.maxmind.com/download/geoip/database/GeoLiteCity.dat.gz
+gunzip GeoLiteCity.dat.gz
+</pre>
+
+You will need to update the <code>geoip_db_path</code> configuration variable in you INI file to point at the path to you GeoIP DB.
+
 h4. Ubuntu 10.04 LTS
 
 Install the following packages: <!-- Note that you will need to ensure your PyYAML is built against libyaml. -->
 
 <pre>
-sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent-dev
+sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent-dev libgeoip-dev
 </pre>
 
 h4. memcached
