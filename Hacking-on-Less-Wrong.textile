@@ -56,7 +56,7 @@ h4. Ubuntu 10.04 LTS
 Install the following packages: <!-- Note that you will need to ensure your PyYAML is built against libyaml. -->
 
 <pre>
-sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent-dev libgeoip-dev
+sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent-dev python-geoip
 </pre>
 
 h4. memcached
