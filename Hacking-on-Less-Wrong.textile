@@ -288,3 +288,31 @@ There is also a manual test script that will step you through a manual test of t
 <pre>
 rake test:manual
 </pre>
+
+h2. Selenium tests
+
+There are some selenium tests for automated, full browser testing.  These tests are run using rspec and capybara.  A Gemfile is included in the repo that defines the necessary ruby gems for testing.  To run these tests, you will need ruby installed on your system, then you'll need the 'bundler' gem:
+<pre>gem install bundler</pre>
+
+Then to install the required gems for testing:
+<pre>bundle install</pre>
+
+The environment for testing is defined in @r2/test.ini@.  If you use this as is, it will run a server for testing on port 8743, and expect to be able to connect to it with the hostname 'lesswrong.local'.  It is recommended that you setup your "hosts file":http://en.wikipedia.org/wiki/Hosts_file so 'lesswrong.local' resolves to 127.0.0.1.
+
+Ensure you have set up the reddit_test database as described earlier and that the login creditianals are defined for main_db_user and main_db_pass in @r2/test.ini@.
+
+Running the full selenium test suite should then be as simple as:
+<pre>bundle exec rake test:run</pre>
+
+This will perform a number of steps:
+# Clean out the test db
+# Start a server process for testing against
+# Run selenium-setup that will launch a browser to do basic site setup, such as creating the admin user
+# Run all the spec/*_spec.rb selenium tests
+# Stop the server process
+
+To create more selenium tests create a new file in the spec/ directory with the suffix '_spec.rb', for example, @spec/commenting_spec.rb@.  Look at the current tests in @spec/main_spec.rb@, and the helper methods in @spec/spec_helper.rb@.  When developing new tests, it is possible to run each of the above steps individually (use @rake -T@ to list the available rake tasks).
+
+
+
+
