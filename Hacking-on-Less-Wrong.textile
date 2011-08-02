@@ -291,11 +291,21 @@ rake test:manual
 
 h2. Selenium tests
 
-There are some selenium tests for automated, full browser testing.  These tests are run using rspec and capybara.  A Gemfile is included in the repo that defines the necessary ruby gems for testing.  To run these tests, you will need ruby installed on your system, then you'll need the 'bundler' gem:
+There are some selenium tests for automated, full browser testing.  To run these tests you will need ruby installed on your system, which, will in turn, use rspec and capybara.  A Gemfile is included in the repo that defines the necessary ruby gems for testing.
+
+h3. Install the prerequisites
+
+If you don't already have ruby installed install it using the "instructions for your OS":http://www.ruby-lang.org/en/downloads/
+
+If you don't already have rubygems installed, "follow these instructions":http://rubygems.org/pages/download
+
+Next, you'll need the 'bundler' gem:
 <pre>gem install bundler</pre>
 
 Then to install the required gems for testing:
 <pre>bundle install</pre>
+
+h3. Running the tests
 
 The environment for testing is defined in @r2/test.ini@.  If you use this as is, it will run a server for testing on port 8743, and expect to be able to connect to it with the hostname 'lesswrong.local'.  It is recommended that you setup your "hosts file":http://en.wikipedia.org/wiki/Hosts_file so 'lesswrong.local' resolves to 127.0.0.1.
 
