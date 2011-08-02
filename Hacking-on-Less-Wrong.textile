@@ -289,6 +289,8 @@ There is also a manual test script that will step you through a manual test of t
 rake test:manual
 </pre>
 
+<a name="selenium"></a>
+
 h2. Selenium tests
 
 There are some selenium tests for automated, full browser testing.  To run these tests you will need ruby installed on your system, which, will in turn, use rspec and capybara.  A Gemfile is included in the repo that defines the necessary ruby gems for testing.
