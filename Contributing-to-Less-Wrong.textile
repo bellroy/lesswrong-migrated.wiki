@@ -1,6 +1,6 @@
 h2. Quick Start
 
-* Fork the lesswrong repo
+* Fork the "lesswrong repo":https://github.com/tricycle/lesswrong (with "a free GitHub account":https://github.com/signup/free if you don't already have one)
 * Make, commit and push your your changes following the existing coding style, design patterns and code organisation.
 * Test all your changes in at least IE7, IE8, Chrome, Safari and Firefox
 * Submit a pull request via GitHub
