@@ -1,0 +1,75 @@
+In the interest of making it easier to contribute code to LessWrong, the Public Goods Team has commissioned the creation of a virtual machine image configured to host the site. Now, all you have to do is download the image, set it up in VirtualBox, link the code to your github account, and you're all set up to use the site.
+
+**Getting Started**
+
+_Downloading the Image:_
+
+TrikeApps has been nice enough to host the image here. Start by downloading this, it takes a while.
+
+_Downloading VirtualBox:_
+
+Get the appropriate version of the VirtualBox installation software from their site: http://www.virtualbox.org/wiki/Downloads
+
+ It pretty much installs the same way as most other software, and if you run into any issues you should troubleshoot from their site and Google. The following links might be helpful: http://www.virtualbox.org/wiki/User_HOWTOS, http://www.virtualbox.org/manual/ch12.html, http://dlc.sun.com.edgesuite.net/virtualbox/4.1.2/UserManual.pdf.
+
+_Checkpoint:_
+
+You should now have a zipped version of the image, and an installed version of VirtualBox.
+
+**Setting up the Image**
+
+_Unzip the Image:_
+
+It's a 7zip file, unzip it in the manner appropriate to your operating system.
+
+_Make a Virtual Machine:_
+
+Follow these instructions to set up and use the image: http://www.virtualbox.org/manual/ch01.html#idp7594992
+
+You're using an "existing hard disk", look for where the image was unzipped to and tell it to use that.
+
+_Checkpoint:_
+
+You should now have a virtual machine hosting the LessWrong code installed in VirtualBox. The password is swordfish.
+
+**Linking to GitHub**
+
+_Connect it to your account:_
+
+Make a new key and add it to your account as per this site: http://help.github.com/linux-set-up-git/
+
+_Put it on your account:_
+
+Go on github and fork the lesswrong repo: https://github.com/tricycle/lesswrong
+
+cd into /home/lesswrong/lesswrong and run the command `git push --mirror git@github.com:<your account name>/lesswrong`
+
+**Using the Image**
+
+_Running Tests:_
+
+In order to run the automated selenium tests, go to /home/lesswrong/lesswrong run `bundle exec rake test:run`
+
+_Starting up the Server:_
+
+If for some reason you want to run the site for use inside the VM, go to /home/lesswrong/lesswrong/r2 and run `paster serve --reload development.ini port=8080`
+
+**Contributing Code**
+
+_Bugs_
+
+Bugs/Issues are tracked here: http://code.google.com/p/lesswrong/issues/list
+
+_Using your Code_
+
+Trikeapps updates the site based on pull requests through github. Make sure that you notify wezm and/or dariusp, and not just the tricycle user.
+
+**Quirks/Info**
+
+* The password is swordfish
+* The keyboard is occassionally mapped to Italian. Click on the little keyboard icon in the upper right hand corner, hopefully this will be fixed in future versions
+
+**Additional Resources**
+
+* https://github.com/tricycle/lesswrong/wiki/Hacking-on-Less-Wrong
+* https://github.com/tricycle/lesswrong/wiki/contributing-to-less-wrong
