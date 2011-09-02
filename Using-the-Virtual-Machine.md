@@ -4,7 +4,7 @@ In the interest of making it easier to contribute code to LessWrong, the Public 
 
 _Downloading the Image:_
 
-TrikeApps has been nice enough to host the image here. Start by downloading thhttp://files.trikeapps.com/radiopaedia/LessWrong_Clone-disk1.vdi.7z, it takes a while.
+TrikeApps has been nice enough to host the image here. Start by downloading http://files.trikeapps.com/radiopaedia/LessWrong_Clone-disk1.vdi.7z, it takes a while.
 
 _Downloading VirtualBox:_
 
