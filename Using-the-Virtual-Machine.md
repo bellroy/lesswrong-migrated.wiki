@@ -10,6 +10,8 @@ _Downloading VirtualBox:_
 
 Get the appropriate version of the VirtualBox installation software from their site: http://www.virtualbox.org/wiki/Downloads
 
+_Installing VirtualBox:_
+
  It pretty much installs the same way as most other software, and if you run into any issues you should troubleshoot from their site and Google. The following links might be helpful: http://www.virtualbox.org/wiki/User_HOWTOS, http://www.virtualbox.org/manual/ch12.html, http://dlc.sun.com.edgesuite.net/virtualbox/4.1.2/UserManual.pdf.
 
 _Checkpoint:_
