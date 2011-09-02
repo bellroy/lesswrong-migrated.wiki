@@ -28,7 +28,7 @@ _Make a Virtual Machine:_
 
 Follow these instructions to set up and use the image: http://www.virtualbox.org/manual/ch01.html#idp7594992
 
-You're using an "existing hard disk", look for where the image was unzipped to and tell it to use that.
+The VM is ubuntu-based, and you're using an "existing hard disk", look for where the image was unzipped to and tell it to use that. You'll need 5 GB in order to use the image.
 
 _Checkpoint:_
 
