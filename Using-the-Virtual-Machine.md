@@ -70,6 +70,7 @@ Trikeapps updates the site based on pull requests through github. Make sure that
 
 * The password is swordfish
 * The keyboard is occassionally mapped to Italian. Click on the little keyboard icon in the upper right hand corner, hopefully this will be fixed in future versions
+* If bundle doesn't work, add the line `export PATH=$PATH:/var/lib/gems/1.8/bin` to .bashrc in the home directory
 
 **Additional Resources**
 
