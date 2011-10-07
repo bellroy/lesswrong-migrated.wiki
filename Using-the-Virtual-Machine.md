@@ -52,6 +52,8 @@ _Running Tests:_
 
 In order to run the automated selenium tests, go to /home/lesswrong/lesswrong run `bundle exec rake test:run`
 
+NOTE: If this does not work, and you've checked that the line `export PATH=$PATH:/var/lib/gems/1.8/bin` is already added to .bashrc in the home directory, you can get it to work by giving the command `export PATH=$PATH:/var/lib/gems/1.8/bin` directly in the terminal before running `bundle exec rake test:run`.
+
 _Starting up the Server:_
 
 If for some reason you want to run the site for use inside the VM, go to /home/lesswrong/lesswrong/r2 and run `paster serve --reload development.ini port=8080`
