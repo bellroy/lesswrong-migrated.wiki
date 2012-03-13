@@ -62,7 +62,7 @@ If for some reason you want to run the site for use inside the VM, go to /home/l
 
 _Documentation_
 
-As you acquaint yourself with the Less Wrong source, you should consider summarizing your insights in this wiki to lower the barrier to contribution from others.
+As you acquaint yourself with the Less Wrong source, consider summarizing your insights in this wiki to lower the barrier to contribution from others.
 
 _Bugs_
 
