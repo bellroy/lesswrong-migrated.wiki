@@ -82,3 +82,4 @@ Trikeapps updates the site based on pull requests through github. Make sure that
 
 * https://github.com/tricycle/lesswrong/wiki/Hacking-on-Less-Wrong
 * https://github.com/tricycle/lesswrong/wiki/contributing-to-less-wrong
+* You can see questions and answers with a Less Wrong developer here: http://lesswrong.com/lw/7x1/prize_for_the_best_introduction_to_the_lesswrong/ (note that the deadline has passed for the prize described in the post, though)
