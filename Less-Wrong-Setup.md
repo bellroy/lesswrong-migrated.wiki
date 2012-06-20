@@ -70,7 +70,7 @@ Bugs/Issues are tracked here: http://code.google.com/p/lesswrong/issues/list
 
 _Using your Code_
 
-Trikeapps updates the site based on pull requests through github. Make sure that you notify wezm and/or dariusp, and not just the tricycle user.
+TrikeApps updates the site based on pull requests through github. Make sure that you notify wezm, and not just the tricycle user.
 
 **Quirks/Info**
 
