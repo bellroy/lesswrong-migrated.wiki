@@ -32,10 +32,10 @@ There is a manual test script that will step you through some tests of the sites
 rake test:manual
 </pre>
 
-There are few automated tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most appreciated. Any contributed tests should be put in the r2/r2/tests directory and should run via nose from the project directory. I.e. 
+There are few automated tests in the code at the moment. Any help in adding some for the existing code or any contributed code would be most appreciated. Any contributed tests should be put in the <code>r2/r2/tests/unit</code> directory and should run via nose from the project directory. I.e. 
 
 <pre>cd lesswrong/r2
-nosetests</pre>
+nosetests r2/tests/unit</pre>
 
 For more details on how to write tests have a read of the "testing chaper in the Pylons book":pylons-testing.
 
