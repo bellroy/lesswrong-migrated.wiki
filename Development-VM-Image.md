@@ -46,6 +46,16 @@ Go on github and fork the lesswrong repo: https://github.com/tricycle/lesswrong
 
 cd into /home/lesswrong/lesswrong and run the command `git push --mirror git@github.com:<your account name>/lesswrong`
 
+**Initial Setup**
+
+There is a file currently missing from the VM image, which causes a handful of errors. This file can be restored by opening a terminal and running:
+
+<pre>cd ~/lesswrong/public/files
+curl -O http://wiki.lesswrong.com/wiki.lesswrong.xml.gz
+gunzip wiki.lesswrong.xml.gz</pre>
+
+-----------------
+
 **Using the Image**
 
 _Running Tests:_
