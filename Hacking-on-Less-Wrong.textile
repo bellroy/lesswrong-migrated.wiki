@@ -295,7 +295,8 @@ h3. Running tests
 
 Currently the test files must be run explicitly with nosetests. E.g.
 
-<pre>nosetests r2/tests/unit/test_filters.py</pre>
+<pre>cd ~/lesswrong/r2
+nosetests r2/tests/unit</pre>
 
 h2. Manual Tests
 
