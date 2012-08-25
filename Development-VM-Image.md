@@ -77,7 +77,12 @@ NOTE: If this does not work, and you've checked that the line `export PATH=$PATH
 
 _Starting up the Server:_
 
-If for some reason you want to run the site for use inside the VM, go to /home/lesswrong/lesswrong/r2 and run `paster serve --reload development.ini port=8080`
+To run the site for use inside the VM, run
+
+    cd ~/lesswrong/r2
+    python2.6 paster serve --reload development.ini port=8080
+
+and then point a browser to http://lesswrong.local:8080/. Don't forget, if you share port 8080 with the host in the VM settings and add `127.0.0.1 lesswrong.local` to your hosts file, you can also view the site using browsers on the host.
 
 **Contributing Code**
 
