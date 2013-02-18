@@ -67,7 +67,7 @@ If you run a version prior to 1.4 it will work without the patch although you ka
 show as large numbers. There were changes made in memcached 1.4 that make it raise errors when trying to increment
 by a negative number or vice-versa. As a result Less Wrong does not work properly with memcached >= 1.4.
 
-It is recommended that you manually install memcached 1.2.5 and apply the patch linked in the page above.
+It is recommended that you manually install the patched version of memcached 1.2.5.
 
 When memcached is installed it is not started by default. Start it manually now with the following command
 (on Ubuntu). Note that memcached is started during a normal boot so you only have to do this after it is first installed.
