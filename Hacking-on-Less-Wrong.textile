@@ -56,13 +56,13 @@ h4. Ubuntu 10.04 LTS
 Install the following packages: <!-- Note that you will need to ensure your PyYAML is built against libyaml. -->
 
 <pre>
-sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent-dev python-geoip
+sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent1-dev python-geoip
 </pre>
 
 h4. memcached
 
-Less Wrong via Reddit has inherited a dependency on a specific, patched version of memcached as detailed here:
-"http://code.reddit.com/wiki/MemcachedChanges":http://code.reddit.com/wiki/MemcachedChanges.
+Less Wrong via Reddit has inherited a dependency on a specific, patched version of memcached available here:
+"https://github.com/tricycle/memcached":https://github.com/tricycle/memcached.
 If you run a version prior to 1.4 it will work without the patch although you karma values may overflow and be
 show as large numbers. There were changes made in memcached 1.4 that make it raise errors when trying to increment
 by a negative number or vice-versa. As a result Less Wrong does not work properly with memcached >= 1.4.
@@ -341,7 +341,6 @@ This will perform a number of steps:
 # Stop the server process
 
 To create more selenium tests create a new file in the spec/ directory with the suffix '_spec.rb', for example, @spec/commenting_spec.rb@.  Look at the current tests in @spec/main_spec.rb@, and the helper methods in @spec/spec_helper.rb@.  When developing new tests, it is possible to run each of the above steps individually (use @rake -T@ to list the available rake tasks).
-
 
 
 
