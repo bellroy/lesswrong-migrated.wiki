@@ -1,3 +1,7 @@
+The following guide assumes that you want to use the Less Wrong codebase in your native OS. There is also a existing virtual machine image designed for "Less Wrong development":Development.  The use of the development virtual machine is encouraged, particularly if you plan to contribute changes back to the Less Wrong project.
+
+[Development]https://github.com/tricycle/lesswrong/wiki/Development-VM-Image
+
 h2. Setup
 
 h3. (a) for your own evil purposes (just build and run it)
