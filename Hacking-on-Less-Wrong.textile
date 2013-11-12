@@ -1,260 +1,18 @@
-The following guide assumes that you want to use the Less Wrong codebase in your native OS. There is also a existing virtual machine image designed for "Less Wrong development":Development.  Use of the development virtual machine is encouraged, particularly if you plan to contribute changes back to the Less Wrong project.
+Less Wrong development is done from within a "virtual machine":Development. Running it natively is unsupported, but if you really want to give it a go, have a look at the chef recipes under @cookbooks/@.
 
 [Development]https://github.com/tricycle/lesswrong/wiki/Development-VM-Image
 
-h2. Setup
+h2. Getting Started
 
-h3. (a) for your own evil purposes (just build and run it)
+h3. Set up the VM
 
-<pre>
-git clone git://github.com/tricycle/lesswrong.git
-cd lesswrong
-git submodule update --init
-</pre>
-
-h3. (b) for our virtuous purposes (to contribute your changes back to us, for the greater good - think of the children!)
-
-Fork the code (see the "GitHub guide":forking for details), then @git clone@ your own repo. See "Contributing to Less Wrong":contributing for more.
-
-[forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
-[contributing]http://wiki.github.com/tricycle/lesswrong/contributing-to-less-wrong
-
-h3. Updating an old checkout
-
-If you have previously cloned the lesswrong repository, use @git pull@ to pull in the latest changes.
-
-See "Learn.github":http://learn.github.com/ to learn more about git.
-
-h3. Install the prerequisites
-
-h4. Mac OS X
-
-Install the following needed packages using a package manager such as "MacPorts":http://www.macports.org/.
-If using Snow Leopard, you'll need to install zlib first:
-
-<pre>
-sudo port install zlib +universal
-</pre>
-
-<pre>
-sudo port selfupdate
-sudo port install py25-yaml +libyaml
-sudo port install libpng jpeg freetype gettext memcached py25-setuptools postgresql82 libpqxx libxml2 libxslt
-</pre>
-
-h5. GeoIP Database
-
-You may also need to download and unzip a GeoIP database, for example:
-
-<pre>
-mkdir -p public/files
-cd public/files
-curl -O http://geolite.maxmind.com/download/geoip/database/GeoLiteCity.dat.gz
-gunzip GeoLiteCity.dat.gz
-</pre>
-
-You will need to update the <code>geoip_db_path</code> configuration variable in you INI file to point at the path to you GeoIP DB.
-
-h4. Ubuntu 10.04 LTS
-
-Install the following packages: <!-- Note that you will need to ensure your PyYAML is built against libyaml. -->
-
-<pre>
-sudo aptitude install libyaml-dev libxml2-dev libxslt1-dev libfreetype6-dev libjpeg62-dev libpng12-dev libpq-dev curl gettext memcached python2.6-dev python-setuptools python-imaging python2.5-dev python-setuptools python-imaging git-core git-gui gitk subversion postgresql libevent1-dev python-geoip
-</pre>
-
-h4. memcached
-
-Less Wrong via Reddit has inherited a dependency on a specific, patched version of memcached available here:
-"https://github.com/tricycle/memcached":https://github.com/tricycle/memcached.
-If you run a version prior to 1.4 it will work without the patch although you karma values may overflow and be
-show as large numbers. There were changes made in memcached 1.4 that make it raise errors when trying to increment
-by a negative number or vice-versa. As a result Less Wrong does not work properly with memcached >= 1.4.
-
-It is recommended that you manually install the patched version of memcached 1.2.5.
-
-When memcached is installed it is not started by default. Start it manually now with the following command
-(on Ubuntu). Note that memcached is started during a normal boot so you only have to do this after it is first installed.
-If memcached is not running then you will not be able to create accounts in Less Wrong because the captcha will not work
-and trying to view articles will raise a Timeout error.
-
-<pre>
-sudo /etc/init.d/memcached restart
-</pre>
-
-h2. Post Setup
-
-h3. Prepare the database
-
-h4. Mac OS X only
-
-Create the data directory postgresql will use to store your data. As root, run:
-
-<pre>
-mkdir /usr/local/pgsql
-mkdir /usr/local/pgsql/data
-chown postgres /usr/local/pgsql/data
-</pre>
-
-Become the postgres user in order to do the database steps.
-
-<pre>
-sudo -u postgres -s
-</pre>
-
-Now get your postgres database started:
-
-
-This next session requires you to run some of the postgres executables. If they don't  work, postgres may not have its executables in your path. If you're on Linux, dpkg usually installs the postgres binaries in @/usr/lib/postgresql/8.2/bin/@. MacPorts puts them in @/opt/local/lib/postgresql82/bin/@. If you don't see either of those (and you're sure you installed postgresql) try running @find / -name "createdb" -print@.
-
-Wherever the binaries are, you can add that directory to your path by editing the file @~/.bashrc@. Just add a line with @export PATH=$PATH:/usr/lib/postgresql/8.2/bin@ or @export PATH=$PATH:/opt/local/lib/postgresql82/bin@ or @export PATH=$PATH:/wherever/you/found/the/postgres/binaries@. Save, close, and either run @bash@ or open a new terminal to set the new path.
-
-
-<pre>
-initdb -D /usr/local/pgsql/data
-</pre>
-
-Now start up the database server:
-
-<pre>
-postgres -D /usr/local/pgsql/data
-</pre>
-
-h4. Create the databases (Ubuntu and Mac OS X)
-
-Become the postgres user in order to do the following steps.
-
-<pre>
-sudo -u postgres -s
-</pre>
-
-<pre>
-createdb -E utf8 reddit
-createdb -E utf8 changes
-createdb -E utf8 email
-createdb -E utf8 query_queue
-createdb -E utf8 reddit_test
-createdb -E utf8 changes_test
-createdb -E utf8 email_test
-createdb -E utf8 query_queue_test
-</pre>
-
-Add the functions to the databases.
-
-<pre>
-cd lesswrong/sql/
-psql reddit < functions.sql
-psql reddit_test < functions.sql
-</pre>
-
-Create the database user using the password: "password", when prompted. Note that the password that you enter must match the password specified in the @lesswrong/r2/development.ini@ file (which we will create below).
-
-<pre>
-createuser --pwprompt --no-superuser --no-createdb --no-createrole reddit
-</pre>
-
-Cease being the postgres user by exiting the shell.
-
-<pre>
-exit
-</pre>
-
-h3. Setup the hosts
-
-Add a domain such as lesswrong.local as an alias for localhost in your hosts file. Do this by editing as root @/etc/hosts@ and either adding "lesswrong.local" to the existing "127.0.0.1" line or simply just add the following line in addition to any existing lines.
-
-<pre>
-127.0.0.1	lesswrong.local
-</pre>
-
-h3. Create the development.ini file
-
-Create an initial @development.ini@ file by copying the example file.
-
-<pre>
-cd lesswrong/r2/
-cp example.ini development.ini
-</pre>
-
-Edit the @development.ini@ file and add the username you plan to use for your Less Wrong account in the application to the @admins =@ variable. E.g.
-
-<pre>
-admins = chester
-</pre>
-
-Also add the password you selected to each of the different roles:
-
-<pre>
-main_db_pass =
-...
-comment_db_pass =
-...
-vote_db_pass = 
-...
-change_db_pass = 
-...
-email_db_pass = 
-...
-query_queue_db_pass = 
-</pre>
-
-If you would like others on your local network to be able to access your server, you will also want to edit @monitored_servers@, @authorized_cnames@ and @domain@ to equal the address of your box.
-
-Also have a look at the karma variables -- especially @karma_to_post@. If you're deploying quickly it may be annoying to have none of your users able to post at first.
-
-h3. Setup the development environment
-
-There are a number of python packages that are installed via a setup script. This script specifies specific versions of the packages that match the versions in use on production.
-
-Run the python setup script, which will download and install the python dependencies.
-
-<pre>
-cd lesswrong/r2
-sudo python setup.py develop
-</pre>
-
-h3. Start the Less Wrong server
-
-You're almost there. Start the server with following command:
-
-<pre>
-cd lesswrong/r2
-paster serve --reload development.ini port=8080
-</pre>
-
-h3. Initial configuration through the Less Wrong application
-
-Now the application should be running. You need to open it up in your browser and do some initial configuration:
-
-h4. Create the Less Wrong category
-
-# Navigate to "the domain":http://lesswrong.local:8080/ you defined in the @development.ini@ file.
-# Click the "Register link":http://lesswrong.local:8080/login and create your account (with the username you set in @admins@)
-# Click the 'Turn admin on' button
-# Navigate to "/categories/create":http://lesswrong.local:8080/categories/create
-# Create a category with name 'lesswrong', title 'Less Wrong'. Set the type to 'restricted' and set the default listing to 'blessed'. These settings mirror the real Less Wrong site. Note that when you click the 'create' button there will be no feedback but the category should have been created, so just navigate back to the main site.
-
-h4. Create the Discussions category
-
-# Navigate back to "/categories/create":http://lesswrong.local:8080/categories/create
-# Create a category with name 'discussion', title 'Less Wrong Discussion'. Set the type to 'public' and set the default listing to 'new'. These settings mirror the real Less Wrong site. Note that when you click the 'create' button there will be no feedback but the category should have been created, so just navigate back to the main site.
-
-If you wish to completely mirror the settings on the live site there is some additional configuration of the discussion category. This is performed by running a script:
-
-<pre>
-cd lesswrong/r2
-paster run -c 'configure_discussion()' development.ini ../scripts/configure_discussion_subreddit.py
-</pre>
+Follow the instructions "here":Development.
 
 h3. Create some content
 
 To test everything is set up properly create a new article. If that works then you're good to go.
 
 h3. Troubleshooting
-
-h4. /bin/sh - no such file pg_setup (Mac OS X)
-
-Add <code>/opt/local/lib/postgresql82/bin</code> to your PATH.
 
 h4. Can't register user in Less Wrong
 
@@ -275,58 +33,36 @@ ${workspace_loc:lw/src/lesswrong/r2}
 
 now, you can set breakpoints and debug at your leisure.
 
-h2. Automated Tests
+h2. Tests
 
 h3. Setting up
 
-Whilst a bit limited at the moment there are some tests in the @r2/r2/tests/unit@ directory. To run these you will need a test database and the @mocktest@ python package installed.
+@vagrant ssh@ into the box and install rake and bundler, then pull in the gems and mocktest:
 
-The test databases shouldl have been created in "Create the databases" above.
+<pre>sudo apt-get install rake
+sudo gem install bundler
+bundle install
+sudo easy_install mocktest</pre>
 
-mocktest is available on GitHub. You can install it using one of the following methods:
+h3. Automated Tests
 
-h4. Install mocktest from source
+Whilst a bit limited at the moment there are some tests in the @r2/r2/tests/unit@ directory. To run these you will need a test database and the @mocktest@ python package installed. Currently the test files must be run explicitly with nosetests. E.g.
 
-<pre>git clone git://github.com/gfxmonk/mocktest.git
-cd mocktest
-sudo python setup.py install</pre>
-
-h4. Easy install mocktest
-
-<pre>sudo easy_install mocktest</pre>
-
-h3. Running tests
-
-Currently the test files must be run explicitly with nosetests. E.g.
-
-<pre>cd ~/lesswrong/r2
+<pre>cd /vagrant/r2
 nosetests r2/tests/unit</pre>
 
-h2. Manual Tests
+h3. Manual Tests
 
-There is also a manual test script that will step you through a manual test of the site. To run it you will need `ruby` and `rake` installed:
+There is also a manual test script that will step you through a manual test of the site. To run it you will need `ruby` and `rake` installed on the box:
 
 <pre>
-rake test:manual
+cd /vagrant
+bundle exec rake test:manual
 </pre>
 
-<a name="selenium"></a>
-
-h2. Selenium tests
+h3. Selenium tests
 
 There are some selenium tests for automated, full browser testing.  To run these tests you will need ruby installed on your system, which, will in turn, use rspec and capybara.  A Gemfile is included in the repo that defines the necessary ruby gems for testing.
-
-h3. Install the prerequisites
-
-If you don't already have ruby installed install it using the "instructions for your OS":http://www.ruby-lang.org/en/downloads/
-
-If you don't already have rubygems installed, "follow these instructions":http://rubygems.org/pages/download
-
-Next, you'll need the 'bundler' gem:
-<pre>gem install bundler</pre>
-
-Then to install the required gems for testing:
-<pre>bundle install</pre>
 
 h3. Running the tests
 
@@ -335,7 +71,8 @@ The environment for testing is defined in @r2/test.ini@.  If you use this as is,
 Ensure you have set up the reddit_test database as described earlier and that the login creditianals are defined for main_db_user and main_db_pass in @r2/test.ini@.
 
 Running the full selenium test suite should then be as simple as:
-<pre>bundle exec rake test:run</pre>
+<pre>cd /vagrant
+bundle exec rake test:run</pre>
 
 This will perform a number of steps:
 # Clean out the test db
@@ -345,6 +82,3 @@ This will perform a number of steps:
 # Stop the server process
 
 To create more selenium tests create a new file in the spec/ directory with the suffix '_spec.rb', for example, @spec/commenting_spec.rb@.  Look at the current tests in @spec/main_spec.rb@, and the helper methods in @spec/spec_helper.rb@.  When developing new tests, it is possible to run each of the above steps individually (use @rake -T@ to list the available rake tasks).
-
-
-
