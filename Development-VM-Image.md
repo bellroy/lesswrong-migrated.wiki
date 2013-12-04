@@ -33,7 +33,7 @@ You can now point your browser to http://lesswrong.local:8080 and get sensible-l
 
 # Running Tests #
 
-The various testing methods (unit tests, manual tests, selenium tests) are all specified in the [hacking page](https://github.com/tricycle/lesswrong/wiki/Hacking-on-Less-Wrong).
+The various testing methods (unit tests, manual tests, selenium tests) are all specified in the [hacking page](Hacking-on-Less-Wrong).
 
 # Contributing #
 
@@ -51,6 +51,6 @@ TrikeApps updates the site based on pull requests through github. Make sure that
 
 # Additional Resources #
 
-* https://github.com/tricycle/lesswrong/wiki/Hacking-on-Less-Wrong
-* https://github.com/tricycle/lesswrong/wiki/contributing-to-less-wrong
+* [[Hacking-on-Less-Wrong]]
+* [[Contributing-to-Less-Wrong]]
 * You can see questions and answers with a Less Wrong developer here: http://lesswrong.com/lw/7x1/prize_for_the_best_introduction_to_the_lesswrong/ (note that the deadline has passed for the prize described in the post, though)
