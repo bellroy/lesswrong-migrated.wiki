@@ -9,6 +9,8 @@ In the interest of making it easier to contribute code to LessWrong, the Public 
 
 ## Make the Virtual Machine: ##
 
+Before you begin, make sure you're developing on a case-sensitive filesystem. This is almost certainly the case for GNU/Linux users. People developing on OS X should make a case-sensitive disk image using Disk Utility and keep the checkout inside that image.
+
 Check out or fork-and-check-out the lesswrong source. Check out the submodules (except config/cap-tasks, which is only relevant for production):
 
     /path/to/lesswrong$ git submodule init
