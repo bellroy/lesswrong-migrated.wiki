@@ -49,7 +49,7 @@ Bugs/Issues are tracked here: http://code.google.com/p/lesswrong/issues/list
 
 ## Code ##
 
-TrikeApps updates the site based on pull requests through github. Make sure that you notify wezm, and not just the tricycle user.
+TrikeApps updates the site based on pull requests through github.
 
 # Additional Resources #
 
