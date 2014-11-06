@@ -24,7 +24,7 @@ To remove a meetup:
 
 3. Get the ID of the meetup from its URL, you access this by clicking the link to the meetup under "Meetups" on the right hand side of the screen - e.g. http://host/meetups/1 means the meetup ID is 1
 
-4. Retrieve the meetup object: `meetup = Meetup._byID(1)`
+4. Retrieve the meetup object (double quotes around ID important): `meetup = Meetup._byID("1")`
 
 5. Delete the meetup object: `meetup._delete_from_db()`
 
@@ -32,7 +32,7 @@ To remove a meetup:
 
 7. Get the ID of the meetup post from its URL - e.g. http://host/r/meetups/sitecode/2/meetup_name means the meetup id is 2.
 
-8. Get the meetup post: `link = Link._byID("2", data=True)`
+8. Get the meetup post (double quotes around ID important): `link = Link._byID("2", data=True)`
 
 9. Delete the meetup post: `link._delete_from_db()`
 
