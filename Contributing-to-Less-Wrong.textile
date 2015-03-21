@@ -46,7 +46,7 @@ You should follow the coding style of the existing code.
 [forking]http://github.com/guides/fork-a-project-and-submit-your-modifications
 [guides]http://github.com/guides/home
 [hacking]http://wiki.github.com/tricycle/lesswrong/hacking-on-less-wrong
-[pylons-testing]http://pylonsbook.com/alpha1/testing
+[pylons-testing]http://pylonsbook.com/en/1.0/testing.html
 [tickets]http://code.google.com/p/lesswrong/issues/list
 [contributions-welcome]http://code.google.com/p/lesswrong/issues/list?can=2&q=Contributions:Welcome&sort=milestone+priority&colspec=ID%20Type%20Status%20Priority%20Milestone%20Owner%20Summary
 [contributions-leaveittous]http://code.google.com/p/lesswrong/issues/list?can=2&q=Contributions:LeaveItToUs&colspec=ID%20Type%20Status%20Priority%20Milestone%20Owner%20Summary
